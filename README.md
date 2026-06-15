@@ -48,8 +48,9 @@ Antes de começar, você vai precisar ter instalado em sua máquina o [Node.js](
    ```bash
    git clone [https://github.com/seu-usuario/archives-of-soul.git](https://github.com/seu-usuario/archives-of-soul.git)
    cd archives-of-soul
-Instale as dependências:Bashnpm install
-Configure as Variáveis de Ambiente:Crie um arquivo na raiz do projeto chamado .env.local e adicione as suas credenciais do Supabase:Snippet de códigoVITE_SUPABASE_URL=sua_url_do_supabase
-VITE_SUPABASE_ANON_KEY=sua_chave_anon_do_supabase
-Inicie o servidor de desenvolvimento:Bashnpm run dev
+Instale as dependências:Bashnpm install;
+Configure as Variáveis de Ambiente:Crie um arquivo na raiz do projeto chamado .env e adicione as suas credenciais do Supabase:Snippet de código VITE_SUPABASE_URL=sua_url_do_supabase;
+VITE_SUPABASE_ANON_KEY=sua_chave_anon_do_supabase;
+Inicie o servidor de desenvolvimento:Bashnpm run dev;
+
 O projeto abrirá localmente no seu navegador através do endereço informado no terminal (geralmente http://localhost:5173).📊 Estrutura de Dados Suportada (Supabase)Para o correto funcionamento do ecossistema visual de fotos e filtros, a tabela liberacoes_almas mapeia de forma flexível os seguintes campos:Campo do BancoTipoDescriçãousuario / portadortextNome do personagem.nome_liberacaotextNome da arma ou transformação.tipo_despertartextCategoria (Shikai, Bankai, Resurrección, Schrift, Fullbring).raca / afiliacaotextRaça (Shinigami, Arrancar, Quincy, Humano).habilidade_suprematextDescrição técnica dos poderes.comando_ativacaotextFrase ou comando de liberação.foto_portadortextURL da foto do personagem em forma base.foto_despertadotextURL da foto do personagem transformado.🧠 Aprendizado PedagógicoA produção deste projeto provou que o desenvolvimento orientado por IA permite ao estudante focar intensamente na arquitetura de alto nível, na experiência do usuário (UX) e na lógica de negócios, enquanto a IA acelera a escrita de sintaxe estrutural e estilos visuais complexos. O processo refinou conceitos de:Mapeamento tolerante a falhas de APIs.Políticas de CORS e referrerPolicy no carregamento de mídias externas.Gerenciamento de estados combinados no React.
