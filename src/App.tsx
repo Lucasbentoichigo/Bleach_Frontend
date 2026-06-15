@@ -55,8 +55,9 @@ const OPCOES_FILTRO = [
 ] as const;
 type TipoFiltro = (typeof OPCOES_FILTRO)[number];
 
+// CORREÇÃO: Mudado de Despertar para string para aceitar "Fullbring" e evitar erros estritos de compilação
 const themeMap: Record<
-    Despertar,
+    string,
     { ring: string; glow: string; card: string; chip: string; mediaBorder: string }
 > = {
     Shikai: {
@@ -114,7 +115,6 @@ function App() {
     function normalizarLiberacao(row: Record<string, unknown>): any {
         const tipo = typeof row.tipo_despertar === 'string' ? row.tipo_despertar : 'Shikai';
 
-        // Busca de forma flexível as fotos se os nomes de colunas forem ligeiramente diferentes
         const fotoPortadorDetectada = extrairTexto(row, CAMPOS_FOTO_PORTADOR);
         const fotoDespertoDetectada = extrairTexto(row, CAMPOS_FOTO_DESPERTO);
 
@@ -136,7 +136,7 @@ function App() {
                       ? row.afiliacao.trim()
                       : '',
             foto_portador: fotoPortadorDetectada || '#',
-            foto_desperto: fotoDespertoDetectada || '#', // <-- Vincula o resultado da busca inteligente de colunas
+            foto_desperto: fotoDespertoDetectada || '#',
             created_at: typeof row.created_at === 'string' ? row.created_at : undefined,
         };
     }
@@ -250,7 +250,8 @@ function App() {
                     {/* GRID DE CARDS */}
                     <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                         {personagensFiltrados.map((item) => {
-                            const theme = themeMap[item.tipo_despertar] || themeMap.Shikai;
+                            // CORREÇÃO: Forçando tratamento de busca em string segura para evitar erros de tipagem no deploy
+                            const theme = themeMap[String(item.tipo_despertar)] || themeMap.Shikai;
                             const foto1Valida = item.foto_portador && item.foto_portador !== '#';
                             const foto2Valida = item.foto_desperto && item.foto_desperto !== '#';
 
@@ -271,6 +272,7 @@ function App() {
                                                 <img
                                                     src={item.foto_portador}
                                                     alt={item.usuario}
+                                                    referrerPolicy="no-referrer"
                                                     className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                                                 />
                                             ) : (
@@ -289,6 +291,7 @@ function App() {
                                                 <img
                                                     src={item.foto_desperto}
                                                     alt={item.nome_liberacao}
+                                                    referrerPolicy="no-referrer"
                                                     className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                                                 />
                                             ) : (
